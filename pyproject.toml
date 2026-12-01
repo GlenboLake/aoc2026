@@ -3,4 +3,6 @@ name = "aoc2026"
 version = "0.1.0"
 description = "Add your description here"
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "pytest>=9.2.0",
+]

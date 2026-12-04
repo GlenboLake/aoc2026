@@ -1,0 +1,48 @@
+import pytest
+
+from day04 import parse_barcode, part1, part2
+
+
+@pytest.mark.parametrize(
+    ('barcode', 'expected'),
+    [
+        ('rgbrgbrgbr', 3),
+        ('?rv', 2),
+        ('o??v???y', 5),
+        ('??bg?v??', 4),
+        ('??b?????', 1),
+        ('???', 1),
+    ]
+)
+def test_parse_barcode(barcode, expected):
+    assert parse_barcode(barcode) == expected
+
+def test_part1():
+    barcodes = [
+        'rgbrgbrgbr',
+        '?rv',
+        'o??v???y',
+        '??bg?v??',
+        '??b?????',
+        '???',
+    ]
+    assert part1(barcodes) == 16
+
+def test_part2():
+    barcodes = [
+        'rro??',
+        '?g',
+        '?g???',
+        '??r?????',
+        '??g?',
+        '??',
+        'yy?v?o',
+        '???v',
+        'b?g??',
+        '?y??v?or',
+        '????r?o',
+        '??',
+        '?????',
+        '?r??v?r',
+    ]
+    assert part2(barcodes) == 16

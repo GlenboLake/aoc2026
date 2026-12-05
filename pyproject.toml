@@ -9,3 +9,8 @@ dependencies = [
 
 [tool.mypy]
 mypy_path = "src"
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.7.0",
+]

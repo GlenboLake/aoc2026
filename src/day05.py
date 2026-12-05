@@ -27,17 +27,17 @@ def press_button(display: int, button: list[int | str]):
             return display // 10
         case ['oct']:
             return int(oct(display)[2:])
-        case ['*', a]:
+        case ['*', int(a)]:
             return display * a
-        case ['/', a]:
+        case ['/', int(a)]:
             return display // a
-        case [a, '->', b]:
+        case [int(a), '->', int(b)]:
             return int(str(display).replace(str(a), str(b)))
-        case [a]:
+        case [int(a)]:
             return 10 * display + a
 
 
-def part1(buttons):
+def part1(buttons: list):
     results: set[int] = {0}
     prev_display: set[int] = {0}
 
@@ -51,7 +51,7 @@ def part1(buttons):
 
     return sum(results)
 
-def part2(buttons):
+def part2(buttons: list):
     results: set[int] = {0}
     prev_display: set[int] = {0}
 

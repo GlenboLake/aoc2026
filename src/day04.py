@@ -12,7 +12,7 @@ def parse_barcode(barcode: str):
         if ch != '?'
     }
     for i in count(start=1):
-        check = {}
+        check: dict[int, str] = {}
         for pos, letter in positions.items():
             if check.setdefault(pos % i, letter) != letter:
                 break
